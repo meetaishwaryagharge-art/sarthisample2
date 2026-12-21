@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us – Suketu Sarthi Insurance & Investments</title>
+<meta name="description" content="Meet the Suketu Sarthi team — trusted insurance and investment advisors in Thane since 1994. Our story, philosophy, and how we serve families and businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #2D1F6E;
+    --navy-light: #3D2E8A;
+    --gold: #1BA8A0;
+    --gold-light: #2DCFC7;
+    --gold-pale: #E0F7F6;
+    --white: #ffffff;
+    --off-white: #F8F7FC;
+    --text: #2D1F6E;
+    --text-muted: #7B6EC4;
+    --border: #D8D0F0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: var(--text); line-height: 1.6; }
+
+ /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(45,31,110, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(27,168,160, 0.2);
+    padding: 8px 5%; /* Changed to padding layout */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 75px; /* Replaced fixed height to accommodate logo */
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-icon { width: 42px; height: 42px; background: #3aaa7a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', serif; font-size: 16px; font-weight: 600; color: var(--navy); }
+  .nav-logo-text { display: flex; flex-direction: column; }
+  .nav-logo-text .brand { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 600; color: var(--white); letter-spacing: 1.5px; line-height: 1.2; }
+  .nav-logo-text .tagline { font-size: 9px; color: #3aaa7a; letter-spacing: 1px; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 8px; list-style: none; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 4px; transition: all 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: white; background: rgba(27,168,160, 0.1); }
+  .nav-cta { background:  #3aaa7a !important; color: var(--navy) !important; font-weight: 600 !important; padding: 9px 20px !important; border-radius: 4px !important; }
+
+  /* PAGE HERO */
+  .page-hero {
+    background: var(--navy); padding: 140px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: ''; position: absolute; top: 0; right: 0; width: 60%; height: 100%;
+    background: linear-gradient(135deg, transparent, rgba(27,168,160,0.05));
+  }
+  .page-hero-inner { position: relative; z-index: 2; max-width: 700px; }
+  .page-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color:  #3aaa7a; margin-bottom: 14px; display: block; }
+  .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 56px); font-weight: 700; color: var(--white); line-height: 1.2; margin-bottom: 18px; }
+  .page-hero h1 em { font-style: italic; color: #3aaa7a; }
+  .page-hero p { font-size: 17px; color: rgba(255,255,255,0.6); max-width: 560px; line-height: 1.75; }
+
+  section { padding: 80px 5%; }
+
+  /* STORY */
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .story-visual {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    border-radius: 16px; padding: 48px 40px;
+    border: 1px solid rgba(27,168,160,0.2);
+    position: relative; overflow: hidden;
+  }
+  .story-visual::after {
+    content: '1994'; font-family: 'Playfair Display', serif; font-size: 120px; font-weight: 700;
+    color: rgba(27,168,160,0.05); position: absolute; bottom: -20px; right: -10px; line-height: 1; pointer-events: none;
+  }
+  .story-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; position: relative; z-index: 2; }
+  .story-stat { text-align: center; padding: 20px; background: rgba(255,255,255,0.04); border-radius: 10px; border: 1px solid rgba(27,168,160,0.1); }
+  .story-stat .num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: #3aaa7a; display: block; }
+  .story-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.7px; }
+  .story-content .section-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #3aaa7a; margin-bottom: 10px; }
+  .story-content h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 40px); font-weight: 700; color: var(--navy); line-height: 1.25; margin-bottom: 20px; }
+  .story-content p { font-size: 15px; color: #3D2E8A; line-height: 1.8; margin-bottom: 16px; }
+  .story-content p strong { color: var(--navy); font-weight: 600; }
+
+  /* VALUES */
+  .values-section { background: var(--white); }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color:  #3aaa7a; margin-bottom: 10px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 42px); font-weight: 700; color: var(--navy); line-height: 1.25; margin-bottom: 16px; }
+  .section-subtitle { font-size: 16px; color:  #3D2E8A; max-width: 560px; line-height: 1.7; }
+  .section-header { margin-bottom: 48px; }
+
+  .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 48px; }
+  .value-card { padding: 32px 28px; border: 1px solid var(--border); border-radius: 12px; transition: all 0.3s; }
+  .value-card:hover { border-color:  #3aaa7a; transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .value-icon { font-size: 30px; margin-bottom: 16px; display: block; }
+  .value-card h4 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--navy); margin-bottom: 10px; }
+  .value-card p { font-size: 14px; color: #3D2E8A; line-height: 1.65; }
+
+  /* TEAM */
+  .team-section { background: var(--off-white); }
+  .team-card {
+    max-width: 600px; margin: 48px auto 0;
+    background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; display: grid; grid-template-columns: 200px 1fr;
+  }
+  .team-photo {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 60px; padding: 40px;
+  }
+  .team-info { padding: 36px 32px; }
+  .team-info h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--navy); margin-bottom: 4px; }
+  .team-info .role { font-size: 13px; color:  #3aaa7a; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 14px; }
+  .team-info p { font-size: 14px; color: #3D2E8A; line-height: 1.7; margin-bottom: 16px; }
+  .team-creds { display: flex; flex-direction: column; gap: 6px; }
+  .cred { font-size: 12.5px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+  .cred::before { content: '✓'; color:  #3aaa7a; font-weight: 700; }
+
+  /* CERTIFICATIONS */
+  .cert-section { background: var(--navy); padding: 60px 5%; }
+  .cert-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 40px; }
+  .cert-badge { background: rgba(255,255,255,0.04); border: 1px solid rgba(27,168,160,0.2); border-radius: 12px; padding: 20px 28px; text-align: center; min-width: 160px; transition: all 0.2s; }
+  .cert-badge:hover { border-color:  #3aaa7a; background: rgba(27,168,160,0.06); }
+  .cert-badge .cert-icon { font-size: 28px; display: block; margin-bottom: 8px; }
+  .cert-badge .cert-name { font-size: 12px; font-weight: 600; color: var(--white); letter-spacing: 0.3px; }
+  .cert-badge .cert-sub { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 3px; }
+
+  /* CTA */
+  .cta-band { background: linear-gradient(135deg, var(--navy), var(--navy-light)); text-align: center; padding: 80px 5%; }
+  .cta-band h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 40px); color: var(--white); margin-bottom: 16px; }
+  .cta-band p { color: rgba(255,255,255,0.6); font-size: 16px; margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .cta-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { background:  #3aaa7a; color: var(--navy); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; padding: 14px 28px; border-radius: 4px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s; border: 2px solid var(--gold); }
+  .btn-primary:hover { background: #3aaa7a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(27,168,160,0.35); }
+  .btn-secondary { background: transparent; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; padding: 14px 28px; border-radius: 4px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s; border: 2px solid rgba(255,255,255,0.25); }
+  .btn-secondary:hover { border-color: #3aaa7a; color:  #3aaa7a; }
+
+
+   /* ===== FOOTER ===== */
+  footer {
+    background: #1A1040;
+    color: rgba(255,255,255,0.6);
+    padding: 60px 5% 30px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px; margin-bottom: 48px;
+  }
+  .footer-brand p {
+    font-size: 13.5px; line-height: 1.75;
+    margin-top: 14px; color: rgba(255,255,255,0.4);
+  }
+  .footer-col h5 {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: #3aaa7a; margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block; font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none; margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: #3aaa7a; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 24px; display: flex;
+    justify-content: space-between; align-items: center;
+    font-size: 12px; color: rgba(255,255,255,0.3);
+    flex-wrap: wrap; gap: 10px;
+  }
+  .social-links { display: flex; gap: 10px; margin-top: 16px; }
+  .social-link {
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px; display: flex;
+    align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); font-size: 13px;
+    font-weight: 700; text-decoration: none; transition: all 0.2s;
+  }
+  .social-link:hover { background: #3aaa7a; color: var(--navy); }
+
+
+  @media (max-width: 900px) {
+    .story-grid { grid-template-columns: 1fr; }
+    .team-card { grid-template-columns: 1fr; }
+    .team-photo { padding: 30px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    section { padding: 60px 4%; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+   .logo{
+          height: 50px;
+
+    }
+     /* Mobile hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 68px; left: 0; right: 0;
+    background: rgba(30,18,80, 0.98);
+    backdrop-filter: blur(16px);
+    padding: 20px;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 999;
+    border-bottom: 1px solid rgba(27,168,160,0.2);
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.2s;
+  }
+  .mobile-nav a:hover { background: rgba(27,168,160,0.1); color:  #3aaa7a; }
+  .mobile-nav .mob-cta {
+    background:  #3aaa7a;
+    color: var(--navy) !important;
+    font-weight: 700;
+    text-align: center;
+    border-color: #3aaa7a;
+  }
+  /* ===== FLOATING WHATSAPP BUTTON ===== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366; /* Official WhatsApp green */
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.08) translateY(-2px);
+  background-color: #20ba5a;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+/* Adjust button placement for smaller screens so it doesn't overlap text */
+@media (max-width: 600px) {
+  .whatsapp-float {
+    bottom: 16px;
+    right: 16px;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+}
+
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<!-- NAV -->
+    <nav>
+      <a href="index.html" class="nav-logo" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+        
+        <!-- Left Column: Logo and Since 1994 (Matched to Footer Sizes) -->
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <img src="logo.jpeg"
+                 alt="Suketu Sarthi Logo"
+                 style="height: 48px; width: auto; display: block;">
+            <!--<div style="font-size: 8px; color:var(--text-muted); letter-spacing: 0.5px; line-height: 1; margin-top: 3px; text-align: center;">
+                Since 1994
+            </div>-->
+        </div>
+
+        <!-- Right Column: Brand Name and New Content Taglines -->
+        <div style="display: flex; flex-direction: column; justify-content: center; width: 200px;">
+            <!-- Line 1: Primary anchor line (scaled slightly for header fit) -->
+            <div style="font-family: 'Cinzel', serif; font-size: 19px; font-weight: 600; color: var(--gold-light); letter-spacing: 1.5px; line-height: 1.1; text-align: center;">
+                SUKETU SARTHI®
+            </div>
+            
+            <!-- Line 2: Flex alignment forces outer edges to align perfectly with Line 1 -->
+            <div style="font-size: 10px; color:var(--text-muted); text-transform: uppercase; line-height: 1.3; margin-top: 2px; font-weight: 900; display: flex; justify-content: center; gap: 4px; letter-spacing: 2px; width: 100%;">
+                <span>Insurance</span>
+                <span style="letter-spacing: 0; margin-right: -1px;">&amp;</span>
+                <span>Investments</span>
+            </div>
+            
+            <!-- Line 3: Perfectly centered in the middle of the established width -->
+            <div style="font-size: 10.5px; color: var(--gold-light); letter-spacing: 0.8px; line-height: 1.3; margin-top: 2px; font-weight: 500; text-align: center;">
+                Guna Arth Bima Nivesh
+            </div>
+        </div>
+
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button type="button" class="nav-cta" data-popup>📅 Free Consultation</button></li>
+      </ul>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">🏠 Home</a>
+  <a href="about.html">ℹ️ About</a>
+  <a href="services.html">🛡️ Services</a>
+  <a href="testimonials.html">⭐ Testimonials</a>
+  <a href="contact.html">✉️ Contact</a>
+  <button type="button" class="mob-cta" data-popup>📋 Book a Free Review</button>
+  <button type="button" class="mob-cta alt" data-popup data-mode="video">🎥 Online Video Consultation</button>
+</div>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="page-label">Our Story</span>
+    <h1>30 Years of Keeping<br><em>Promises to Families</em></h1>
+    <p>Since 1994, Suketu Sarthi Insurance & Investments Has Been The Trusted Financial Guide for Thousands of Families and Businesses Across Thane and Mumbai.</p>
+  </div>
+</div>
+
+<!-- STORY -->
+<section id="story" style="background: var(--white);">
+  <div class="story-grid">
+    <div class="story-visual">
+      <div class="story-stat-grid">
+        <div class="story-stat">
+          <span class="num">1994</span>
+          <span class="lbl">Founded</span>
+        </div>
+        <div class="story-stat">
+          <span class="num">30+</span>
+          <span class="lbl">Years Active</span>
+        </div>
+        <div class="story-stat">
+          <span class="num">5000+</span>
+          <span class="lbl">Families Served</span>
+        </div>
+        <div class="story-stat">
+          <span class="num">₹100Cr+</span>
+          <span class="lbl">Claims Assisted</span>
+        </div>
+      </div>
+    </div>
+    <div class="story-content">
+      <div class="section-label">Our Journey</div>
+      <h2>Built on Trust,<br>Grown Through Relationships</h2>
+      <p>Suketu Sarthi was Founded With a Simple Belief: <strong>Every Family Deserves an Honest, Knowledgeable Guide For Their Financial Life.</strong> Not Just Someone Who Sells Policies — But Someone Who Truly Understands Your Life, Your Goals, and Your Worries.</p>
+      <p>What Started As a Local Advisory Practice In Thane Has Grown Over Three Decades Into a Multi-Service Wealth and Insurance Firm, Serving Clients Across Generations. Many Of Our Clients Today are The Children and Grandchildren Of Our Earliest Policyholders.</p>
+      <p>We are <strong>IRDAI-Registered</strong> and <strong>AMFI-Registered</strong> Advisors With Access To Plans From All Major Insurers and Fund Houses — Ensuring Our Recommendations are Always In Your Interest, Not Ours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section" id="values">
+  <div class="section-header">
+    <div class="section-label">Our Philosophy</div>
+    <h2 class="section-title">What We Stand For</h2>
+    <p class="section-subtitle">Our Values Aren't On a Poster — They're in How We Behave With Every Client, Every Day.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card">
+      <span class="value-icon">🎯</span>
+      <h4>Advice First, Products Second</h4>
+      <p>We Begin Every Engagement By Understanding Your Goals. The Right Product Follows Naturally — It Is Never The Starting Point.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">🔍</span>
+      <h4>Full Transparency</h4>
+      <p>No Hidden Charges, No Biased Recommendations. We Clearly Explain What You're Buying, What It Costs, and What It Covers.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">📞</span>
+      <h4>We're Here at Claim Time</h4>
+      <p>Too Many Agents Disappear After a Sale. We Consider Claim Support Our Most Important Responsibility — Not An Afterthought.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">♻️</span>
+      <h4>Lifetime Relationship</h4>
+      <p>We Review Your Portfolio Annually, Update Your Cover As Your Life Evolves, and Stay Your Advisor Through Every Major Milestone.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">🤝</span>
+      <h4>Genuinely Independent</h4>
+      <p>We're Not Tied To Any One Insurer or Fund House. We Compare Across Providers and Recommend What Genuinely Fits Your Needs.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">🌱</span>
+      <h4>Plain Language Always</h4>
+      <p>Financial Advice Should Be Easy to Understand. We Explain Every Recommendation in Simple, Clear Terms — No Jargon, No Confusion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+  <div class="section-header" style="text-align: center;">
+    <div class="section-label">The Advisor</div>
+    <h2 class="section-title" style="margin: 0 auto 12px;">Meet Your Financial Sarthi</h2>
+    <p class="section-subtitle" style="margin: 0 auto;">Knowledgeable, Approachable, and Deeply Committed To Your Financial Wellbeing.</p>
+  </div>
+  <div class="team-card">
+    <div class="team-photo">👨‍💼</div>
+    <div class="team-info">
+      <h3>Dhruva A Choksi </h3>
+      <div class="role">Founder & Lead Advisor</div>
+      <p>With Over 30 Years In Insurance and Investments, Dhruva Brings a Rare Combination of Product Expertise, Regulatory Knowledge, and Genuine Client Empathy. He Has Personally Guided Over 5,000 Families Across Thane and Mumbai Through Major Financial Decisions.</p>
+      <div class="team-creds">
+        <div class="cred">IRDAI Registered Insurance Advisor</div>
+        <div class="cred">AMFI Registered Mutual Fund Distributor</div>
+        <div class="cred">Specialises in Family Financial Planning & Retirement</div>
+        <div class="cred">30+ Years Of Industry Experience</div>
+        <div class="cred">Based in Thane (West), Maharashtra</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="cert-section">
+  <div style="text-align:center;">
+    <div class="section-label" style="color: var(--gold);">Credentials & Registrations</div>
+    <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(24px,3vw,38px); color: var(--white); margin-bottom: 8px;">Licensed, Registered & Trusted</h2>
+    <p style="color: rgba(255,255,255,0.5); font-size: 15px; max-width: 500px; margin: 0 auto;">All Our Advisory Services are Backed By Mandatory Regulatory Registrations — Your Protection is Our Compliance.</p>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-badge">
+      <span class="cert-icon">🏛️</span>
+      <div class="cert-name">IRDAI Registered</div>
+      <div class="cert-sub">Insurance Advisor</div>
+    </div>
+    <div class="cert-badge">
+      <span class="cert-icon">📊</span>
+      <div class="cert-name">AMFI Registered</div>
+      <div class="cert-sub">ARN: XXXXXX</div>
+    </div>
+    <div class="cert-badge">
+      <span class="cert-icon">🏆</span>
+      <div class="cert-name">30+ Years</div>
+      <div class="cert-sub">Industry Experience</div>
+    </div>
+    <div class="cert-badge">
+      <span class="cert-icon">🌟</span>
+      <div class="cert-name">5000+ Families</div>
+      <div class="cert-sub">Served & Trusted</div>
+    </div>
+    <div class="cert-badge">
+      <span class="cert-icon">🔒</span>
+      <div class="cert-name">100% Confidential</div>
+      <div class="cert-sub">Advisory Process</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <h2>Let's Plan Your Financial Future Together</h2>
+  <p>Book a Free Consultation With Dhruva — No Pressure, No Products, Just Honest Advice.</p>
+  <div class="cta-actions">
+    <button type="button" class="btn-primary" data-popup>📋 Book Free Review</button>
+    <button type="button" class="btn-secondary" data-popup data-mode="video">🎥 Online Video Consultation</button>
+    <a href="services.html" class="btn-secondary">Explore Our Services →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+
+      <div style="display:flex; align-items:center; gap:20px; margin-bottom:10px;">
+    <!-- Left Column: Logo and Since 1994 -->
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <img src="logo.jpeg"
+             alt="Suketu Sarthi Logo"
+             style="height:60px; width:auto; display:block;">
+        <div style="font-size:9px; color:var(--text-muted); letter-spacing:1px; line-height:1; margin-top:5px; text-align:center;">
+            Since 1994
+        </div>
+    </div>
+
+    <!-- Right Column: Brand Name and New Content Taglines -->
+     <div style="display:flex; flex-direction:column; justify-content:center; width:225px;">
+        <!-- Line 1: Primary anchor line -->
+        <div style="font-family:'Cinzel',serif; font-size:22px; font-weight:600; color:var(--gold); letter-spacing:2px; line-height:1.1; text-align:center;">
+            SUKETU SARTHI®
+        </div>
+        
+        <!-- Line 2: Flex alignment forces outer edges to align perfectly with Line 1 -->
+        <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; line-height: 1.3; margin-top: 4px; font-weight: 1000; display: flex; justify-content: center; gap: 6px; letter-spacing: 2.8px; width: 100%;">
+    <span>Insurance</span>
+    <span style="letter-spacing: 0; margin-right: -2px;">&amp;</span>
+    <span>Investments</span>
+</div>
+        <!-- Line 3: Perfectly centered in the middle of the established width -->
+        <div style="font-size:12px; color:var(--gold); letter-spacing:1px; line-height:1.3; margin-top:3px; font-weight:500; text-align:center;">
+            Guna Arth Bima Nivesh
+        </div>
+    </div>
+</div>
+
+      <p>
+       Guna Arth Bima Nivesh — Holistic Financial Protection and Wealth Planning
+        for Families and Businesses Across Thane and Mumbai since 1994.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="services.html#life">Life Insurance</a>
+      <a href="services.html#health">Health Insurance</a>
+      <a href="services.html#mutual-funds">Mutual Funds</a>
+      <a href="services.html#retirement">Retirement Plans</a>
+      <a href="services.html#vehicle">Vehicle Insurance</a>
+      <a href="services.html#property">Property Insurance</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="about.html">About Us</a>
+      <a href="about.html#story">Our Story</a>
+      <a href="index.html#process">Our Process</a>
+      <a href="testimonials.html">Testimonials</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="mailto:dhruva@suketusarthi.com">dhruva@suketusarthi.com</a>
+      <a href="#" data-popup data-mode="video">🎥 Online Video Consultation</a>
+      <a href="assets/login.html">Admin Login</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Suketu Sarthi Insurance & Investments. All rights reserved.</span>
+  </div>
+</footer>
+<a href="https://wa.me/918291155533" class="whatsapp-float" target="_blank">💬</a>
+
+<script src="assets/firebase-config.js"></script>
+<script src="assets/firebase-init.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

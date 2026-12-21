@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suketu Sarthi | Insurance & Investments</title>
+    <style>
+        /* Reset and basic styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /* --- PRELOADER STYLES --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #ffffff; /* Matches the logo background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999; /* Keeps it above everything else */
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader-content {
+            text-align: center;
+            position: relative;
+            max-width: 400px;
+            width: 90%;
+            padding: 20px;
+        }
+
+        .loader-logo {
+            width: 100%;
+            height: auto;
+            /* Simple pulsing animation to make it dynamic */
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        /* Micro progress bar at the bottom of the logo to show loading action */
+        .loader-bar {
+            width: 100%;
+            height: 4px;
+            background-color: #e0e0e0;
+            margin-top: 20px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #3b5998, #00a859); /* Matches logo brand colors */
+            animation: loadBar 3s linear forwards;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(0.98); opacity: 0.9; }
+            50% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(0.98); opacity: 0.9; }
+        }
+
+        @keyframes loadBar {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* --- MAIN SITE CONTENT STYLES --- */
+        /* Hidden initially, then fades in via JS class */
+        #main-content {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        #main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-section {
+            margin-top: 100px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-content">
+            <img src="loader.gif" alt="Suketu Sarthi Logo" class="loader-logo">
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Set timer for 3000 milliseconds (3 seconds)
+            setTimeout(function() {
+                const preloader = document.getElementById('preloader');
+                const mainContent = document.getElementById('main-content');
+                
+                // Hide Preloader smoothly
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+                
+                // Reveal main site content smoothly
+                mainContent.classList.add('visible');
+            }, 3000); 
+        });
+    </script>
+
+</body>
+</html>

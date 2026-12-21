@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Enquiries Dashboard – Suketu Sarthi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  :root { --navy:#2D1F6E; --navy-light:#3D2E8A; --teal:#1BA8A0; --green:#3aaa7a; --border:#D8D0F0; --muted:#7B6EC4; --red:#C94A4A; --bg:#F4F2FA; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--navy); min-height:100vh; }
+  [hidden] { display:none !important; }
+
+  /* gate */
+  #gate { position:fixed; inset:0; background:var(--bg); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px; z-index:50; text-align:center; padding:20px; }
+  .spinner { width:34px; height:34px; border:3px solid var(--border); border-top-color:var(--green); border-radius:50%; animation:s .8s linear infinite; }
+  @keyframes s { to { transform:rotate(360deg) } }
+  #gate .box { background:#fff; border:1px solid var(--border); border-radius:14px; padding:26px; max-width:460px; font-size:14px; line-height:1.65; }
+  #gate code { background:#f1eefb; padding:1px 6px; border-radius:4px; }
+
+  /* top bar */
+  header { background:linear-gradient(135deg,var(--navy),#1A1040); color:#fff; padding:12px 4%; display:flex; align-items:center; gap:14px; position:sticky; top:0; z-index:20; box-shadow:0 2px 14px rgba(26,16,64,.3); }
+  header img { height:40px; background:#fff; border-radius:8px; padding:3px 6px; }
+  header h1 { font-family:'Playfair Display',serif; font-size:19px; line-height:1.2; }
+  header small { display:block; font-family:'DM Sans'; font-size:11px; font-weight:500; letter-spacing:1.2px; text-transform:uppercase; color:#2DCFC7; }
+  header .sp { flex:1; }
+  header .who { font-size:12.5px; color:rgba(255,255,255,.7); max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .hbtn { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.2); border-radius:8px; padding:8px 14px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .2s; white-space:nowrap; }
+  .hbtn:hover { background:rgba(255,255,255,.22); }
+
+  main { padding:22px 4% 60px; max-width:1500px; margin:0 auto; }
+
+  /* KPIs */
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:20px; }
+  .kpi { background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px 18px; }
+  .kpi .l { font-size:11.5px; font-weight:700; letter-spacing:.9px; text-transform:uppercase; color:var(--muted); }
+  .kpi .n { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; margin-top:4px; line-height:1.1; }
+  .kpi .s { font-size:12px; color:#3D2E8A; margin-top:2px; }
+  .kpi.hl { border-color:var(--green); background:linear-gradient(180deg,#f1fbf6,#fff); }
+
+  /* toolbar */
+  .toolbar { background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin-bottom:14px; }
+  .toolbar .f { display:flex; flex-direction:column; gap:4px; }
+  .toolbar label { font-size:11px; font-weight:700; letter-spacing:.7px; text-transform:uppercase; color:var(--muted); }
+  .toolbar input, .toolbar select { padding:9px 11px; border:1.5px solid var(--border); border-radius:8px; font:inherit; font-size:13.5px; color:#3D2E8A; background:#fff; outline:none; min-width:130px; }
+  .toolbar input:focus, .toolbar select:focus { border-color:var(--green); }
+  .toolbar .grow { flex:1; min-width:200px; }
+  .toolbar .grow input { width:100%; }
+  .btn { padding:10px 16px; border-radius:8px; border:none; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:all .2s; }
+  .btn.green { background:var(--green); color:#fff; }
+  .btn.green:hover { background:#35a06f; transform:translateY(-1px); box-shadow:0 6px 16px rgba(58,170,122,.35); }
+  .btn.ghost { background:#fff; color:var(--navy); border:1.5px solid var(--border); }
+  .btn.ghost:hover { border-color:var(--green); }
+  .btn.danger { background:#fff; color:var(--red); border:1.5px solid #f0c0c0; }
+  .btn.danger:hover { background:#FFF0F0; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; transform:none; box-shadow:none; }
+
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .chip { background:#fff; border:1.5px solid var(--border); border-radius:100px; padding:6px 14px; font:inherit; font-size:12.5px; font-weight:600; color:#3D2E8A; cursor:pointer; }
+  .chip.on { background:var(--navy); border-color:var(--navy); color:#fff; }
+
+  /* table */
+  .tablewrap { background:#fff; border:1px solid var(--border); border-radius:14px; overflow:auto; }
+  table { width:100%; border-collapse:collapse; min-width:980px; font-size:13.5px; }
+  th { text-align:left; background:#faf9fe; font-size:11px; letter-spacing:.8px; text-transform:uppercase; color:var(--muted); padding:11px 14px; border-bottom:1px solid var(--border); position:sticky; top:0; white-space:nowrap; }
+  td { padding:12px 14px; border-bottom:1px solid #eeeaf8; vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tbody tr:hover { background:#fcfbff; }
+  td .nm { font-weight:700; }
+  td .sub { font-size:12px; color:var(--muted); }
+  td a { color:var(--navy-light); text-decoration:none; }
+  td a:hover { text-decoration:underline; }
+  .badge { display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:100px; font-size:12px; font-weight:700; white-space:nowrap; }
+  .m-video { background:#E0F7F6; color:#0e7a74; }
+  .m-phone { background:#EEE9FF; color:#4B3D8F; }
+  .m-office { background:#FFF3DF; color:#8a5a00; }
+  select.st { padding:6px 8px; border-radius:8px; border:1.5px solid var(--border); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+  select.st[data-v="new"] { background:#FFF0F0; color:#a33a3a; border-color:#f0c0c0; }
+  select.st[data-v="contacted"] { background:#FFF8E5; color:#7a5a00; border-color:#f1dc9c; }
+  select.st[data-v="scheduled"] { background:#E0F7F6; color:#0e7a74; border-color:#a6e3df; }
+  select.st[data-v="converted"] { background:#e6f7ef; color:#1f6a4c; border-color:#b5e3cc; }
+  select.st[data-v="closed"] { background:#eee; color:#555; }
+  .acts { display:flex; gap:6px; }
+  .ib { width:32px; height:32px; border-radius:8px; border:1.5px solid var(--border); background:#fff; cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; text-decoration:none; }
+  .ib:hover { border-color:var(--green); background:#f1fbf6; }
+  .empty { text-align:center; padding:50px 20px; color:#3D2E8A; }
+  .foot { display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); margin-top:10px; flex-wrap:wrap; gap:6px; }
+
+  /* detail modal */
+  .ov { position:fixed; inset:0; background:rgba(20,12,56,.65); z-index:60; display:none; align-items:flex-start; justify-content:center; padding:24px 14px; overflow-y:auto; }
+  .ov.open { display:flex; }
+  .dlg { background:#fff; border-radius:16px; width:100%; max-width:560px; margin:auto; box-shadow:0 30px 80px rgba(0,0,0,.35); }
+  .dlg .hd { padding:18px 22px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .dlg .hd h3 { font-family:'Playfair Display',serif; font-size:20px; }
+  .dlg .x { background:none; border:none; font-size:24px; cursor:pointer; color:var(--muted); line-height:1; }
+  .dlg .bd { padding:18px 22px 22px; }
+  .kv { display:grid; grid-template-columns:130px 1fr; gap:8px 12px; font-size:14px; margin-bottom:14px; }
+  .kv dt { color:var(--muted); font-weight:600; font-size:12.5px; }
+  .kv dd { word-break:break-word; }
+  .msgbox { background:#faf9fe; border:1px solid var(--border); border-radius:8px; padding:12px; font-size:14px; white-space:pre-wrap; margin-bottom:14px; }
+  textarea { width:100%; min-height:90px; padding:10px 12px; border:1.5px solid var(--border); border-radius:8px; font:inherit; font-size:14px; resize:vertical; outline:none; }
+  textarea:focus { border-color:var(--green); }
+  .dlg .row { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+
+  .toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); background:#1A1040; color:#fff; padding:11px 18px; border-radius:10px; font-size:14px; opacity:0; pointer-events:none; transition:all .3s; z-index:90; }
+  .toast.show { opacity:1; transform:translateX(-50%); }
+
+  @media (max-width:700px) {
+    header { flex-wrap:wrap; }
+    header .who { display:none; }
+    header h1 { font-size:16px; }
+    .kv { grid-template-columns:1fr; gap:2px; }
+    .kv dt { margin-top:8px; }
+    .toolbar .f { flex:1 1 140px; }
+    .toolbar select, .toolbar input { width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<div id="gate"><div class="spinner"></div><div id="gateMsg" style="font-size:14px;color:#3D2E8A">Checking your session…</div></div>
+
+<div id="app" hidden>
+  <header>
+    <img src="logo.jpeg" alt="Suketu Sarthi">
+    <h1>Enquiries Dashboard<small>Suketu Sarthi · Admin</small></h1>
+    <span class="sp"></span>
+    <span class="who" id="who"></span>
+    <a class="hbtn" href="../index.html" target="_blank" rel="noopener">View site ↗</a>
+    <button class="hbtn" id="logout">Log out</button>
+  </header>
+
+  <main>
+    <section class="kpis" id="kpis"></section>
+
+    <div class="chips" id="chips"></div>
+
+    <div class="toolbar">
+      <div class="f grow"><label for="q">Search</label><input id="q" type="search" placeholder="Name, phone, email, message…"></div>
+      <div class="f"><label for="fMode">Consultation</label>
+        <select id="fMode"><option value="">All types</option><option value="video">🎥 Video call</option><option value="phone">📞 Phone call</option><option value="office">🏢 Office visit</option></select></div>
+      <div class="f"><label for="fSvc">Service</label><select id="fSvc"><option value="">All services</option></select></div>
+      <div class="f"><label for="fFrom">From</label><input id="fFrom" type="date"></div>
+      <div class="f"><label for="fTo">To</label><input id="fTo" type="date"></div>
+      <button class="btn ghost" id="reset">Reset</button>
+      <button class="btn green" id="xlsx">⬇ Download Excel</button>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th>Received</th><th>Name</th><th>Contact</th><th>Service</th><th>Consultation</th><th>Video slot</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden></div>
+    </div>
+    <div class="foot"><span id="count"></span><span>Live — updates automatically when new requests arrive</span></div>
+  </main>
+</div>
+
+<!-- detail modal -->
+<div class="ov" id="ov">
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="hd"><h3 id="dTitle">Enquiry</h3><button class="x" id="dClose" aria-label="Close">×</button></div>
+    <div class="bd" id="dBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="firebase-config.js"></script>
+<script src="firebase-init.js"></script>
+<script>
+const { COLLECTION, isConfigured } = window.SS_CONFIG;
+const { getDb, getAuthInstance, firestoreModule, authModule } = window.SSFirebase;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const STATUSES = ["new","contacted","scheduled","converted","closed"];
+const MODE = { video:"🎥 Video call", phone:"📞 Phone call", office:"🏢 Office visit" };
+const MODE_CLS = { video:"m-video", phone:"m-phone", office:"m-office" };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+let all = [];            // every enquiry (live)
+let view = [];           // filtered
+let statusChip = "";     // chip filter
+let db, fs;
+
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
+function gateMessage(html) { $("gate").innerHTML = `<div class="box">${html}</div>`; }
+
+/* ---------- boot ---------- */
+if (!isConfigured()) {
+  gateMessage(`<strong>Firebase isn't configured yet.</strong><br>Open <code>assets/firebase-config.js</code>, paste your Firebase project keys, then reload.<br><br><a href="login.html">Go to login</a>`);
+} else {
+  (async () => {
+    const auth = await getAuthInstance();
+    const am = await authModule();
+    am.onAuthStateChanged(auth, async user => {
+      if (!user) return location.replace("login.html");
+      $("who").textContent = user.email || "";
+      db = await getDb(); fs = await firestoreModule();
+      $("logout").onclick = async () => { await am.signOut(auth); location.replace("login.html"); };
+      listen();
+    });
+  })().catch(e => { console.error(e); gateMessage("Couldn't load Firebase. Check your internet connection and refresh."); });
+}
+
+function listen() {
+  const q = fs.query(fs.collection(db, COLLECTION), fs.orderBy("createdAtISO", "desc"));
+  fs.onSnapshot(q, snap => {
+    all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    $("gate").hidden = true; $("app").hidden = false;
+    build(); render();
+    if (!$("ov").classList.contains("open")) return;
+    const cur = all.find(x => x.id === openId); if (cur) fillDetail(cur);
+  }, err => {
+    console.error(err);
+    const denied = err.code === "permission-denied";
+    gateMessage(denied
+      ? `<strong>Access denied.</strong><br>You're signed in, but this account isn't allowed to read enquiries. Add your email to the <code>isAdmin()</code> list in <code>firestore.rules</code> and publish the rules.<br><br><a href="login.html" id="so">Sign in with another account</a>`
+      : `<strong>Couldn't load enquiries.</strong><br>${esc(err.message)}`);
+    $("gate").hidden = false; $("app").hidden = true;
+    $("so")?.addEventListener("click", async e => { e.preventDefault(); await (await authModule()).signOut(await getAuthInstance()); location.href = "login.html"; });
+  });
+}
+
+/* ---------- helpers ---------- */
+const when = r => r.createdAtISO ? new Date(r.createdAtISO) : (r.createdAt?.toDate?.() || new Date(0));
+const fmtDT = d => d.toLocaleString("en-IN", { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" });
+const fmtD = iso => iso ? new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { weekday:"short", day:"2-digit", month:"short", year:"numeric" }) : "";
+const slot = r => r.mode === "video" ? `${fmtD(r.preferredDate)}${r.preferredTime ? " · " + r.preferredTime : ""}` : "";
+const dayKey = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const digits = p => String(p || "").replace(/\D/g, "").replace(/^0/, "").replace(/^(\d{10})$/, "91$1");
+
+/* ---------- KPIs, chips, filter options ---------- */
+function build() {
+  const today = dayKey(new Date());
+  const cnt = s => all.filter(r => (r.status || "new") === s).length;
+  const upcoming = all.filter(r => r.mode === "video" && r.preferredDate >= today && !["closed","converted"].includes(r.status)).length;
+  $("kpis").innerHTML = `
+    <div class="kpi"><div class="l">Total enquiries</div><div class="n">${all.length}</div><div class="s">${all.filter(r => dayKey(when(r)) === today).length} today</div></div>
+    <div class="kpi hl"><div class="l">New / unattended</div><div class="n">${cnt("new")}</div><div class="s">need a first call</div></div>
+    <div class="kpi"><div class="l">Video consultations</div><div class="n">${all.filter(r => r.mode === "video").length}</div><div class="s">${upcoming} upcoming</div></div>
+    <div class="kpi"><div class="l">Scheduled</div><div class="n">${cnt("scheduled")}</div><div class="s">confirmed slots</div></div>
+    <div class="kpi"><div class="l">Converted</div><div class="n">${cnt("converted")}</div><div class="s">became clients</div></div>`;
+
+  $("chips").innerHTML = [["", "All"], ...STATUSES.map(s => [s, cap(s)])]
+    .map(([v, l]) => `<button class="chip ${statusChip === v ? "on" : ""}" data-v="${v}">${l}${v ? " (" + cnt(v) + ")" : " (" + all.length + ")"}</button>`).join("");
+
+  const sel = $("fSvc"), keep = sel.value;
+  const svcs = [...new Set(all.map(r => r.service).filter(Boolean))].sort();
+  sel.innerHTML = `<option value="">All services</option>` + svcs.map(s => `<option>${esc(s)}</option>`).join("");
+  sel.value = svcs.includes(keep) ? keep : "";
+}
+
+/* ---------- filtering + table ---------- */
+function applyFilters() {
+  const q = $("q").value.trim().toLowerCase(), mode = $("fMode").value, svc = $("fSvc").value;
+  const from = $("fFrom").value, to = $("fTo").value;
+  view = all.filter(r => {
+    if (statusChip && (r.status || "new") !== statusChip) return false;
+    if (mode && r.mode !== mode) return false;
+    if (svc && r.service !== svc) return false;
+    const k = dayKey(when(r));
+    if (from && k < from) return false;
+    if (to && k > to) return false;
+    if (q && ![r.name, r.phone, r.email, r.message, r.service, r.notes].join(" ").toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function render() {
+  applyFilters();
+  $("rows").innerHTML = view.map(r => {
+    const st = r.status || "new";
+    const wa = digits(r.phone);
+    return `<tr data-id="${r.id}">
+      <td style="white-space:nowrap">${esc(fmtDT(when(r)))}</td>
+      <td><div class="nm">${esc(r.name)}</div><div class="sub">${esc(r.source || "")}</div></td>
+      <td><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>${r.email ? `<div class="sub"><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></div>` : ""}</td>
+      <td>${esc(r.service)}</td>
+      <td><span class="badge ${MODE_CLS[r.mode] || ""}">${esc(MODE[r.mode] || r.mode)}</span>${r.mode === "video" ? `<div class="sub">${esc(r.videoPlatform)}</div>` : (r.preferredTime ? `<div class="sub">${esc(r.preferredTime)}</div>` : "")}</td>
+      <td style="white-space:nowrap">${esc(slot(r)) || '<span class="sub">—</span>'}</td>
+      <td><select class="st" data-v="${st}" data-act="status">${STATUSES.map(s => `<option value="${s}" ${s === st ? "selected" : ""}>${cap(s)}</option>`).join("")}</select></td>
+      <td><div class="acts">
+        <button class="ib" data-act="view" title="View details">👁</button>
+        <a class="ib" href="https://wa.me/${wa}" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+        <button class="ib" data-act="del" title="Delete">🗑</button>
+      </div></td></tr>`;
+  }).join("");
+  $("empty").hidden = view.length > 0;
+  if (!view.length) $("empty").textContent = all.length ? "No enquiries match your filters." : "No enquiries yet. They will appear here as soon as someone submits the form on your website.";
+  $("count").textContent = `Showing ${view.length} of ${all.length}`;
+  $("xlsx").textContent = `⬇ Download Excel (${view.length})`;
+  $("xlsx").disabled = !view.length;
+}
+
+["q","fMode","fSvc","fFrom","fTo"].forEach(id => $(id).addEventListener("input", render));
+$("reset").onclick = () => { ["q","fMode","fSvc","fFrom","fTo"].forEach(id => $(id).value = ""); statusChip = ""; build(); render(); };
+$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; statusChip = b.dataset.v; build(); render(); });
+
+$("rows").addEventListener("change", async e => {
+  if (e.target.dataset.act !== "status") return;
+  const id = e.target.closest("tr").dataset.id, v = e.target.value;
+  e.target.dataset.v = v;
+  try { await fs.updateDoc(fs.doc(db, COLLECTION, id), { status: v }); toast("Status updated"); }
+  catch (err) { console.error(err); toast("Couldn't update status"); }
+});
+$("rows").addEventListener("click", e => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const id = b.closest("tr").dataset.id;
+  if (b.dataset.act === "view") openDetail(id);
+  if (b.dataset.act === "del") removeRow(id);
+});
+
+async function removeRow(id) {
+  const r = all.find(x => x.id === id);
+  if (!confirm(`Delete the enquiry from ${r?.name || "this person"}? This cannot be undone.`)) return;
+  try { await fs.deleteDoc(fs.doc(db, COLLECTION, id)); toast("Enquiry deleted"); closeDetail(); }
+  catch (err) { console.error(err); toast("Couldn't delete"); }
+}
+
+/* ---------- detail modal ---------- */
+let openId = null;
+function openDetail(id) { openId = id; const r = all.find(x => x.id === id); if (!r) return; fillDetail(r); $("ov").classList.add("open"); }
+function closeDetail() { $("ov").classList.remove("open"); openId = null; }
+function fillDetail(r) {
+  $("dTitle").textContent = r.name;
+  const kv = [
+    ["Received", fmtDT(when(r))], ["Phone", r.phone], ["Email", r.email || "—"], ["Service", r.service],
+    ["Consultation", MODE[r.mode] || r.mode]
+  ];
+  if (r.mode === "video") kv.push(["Platform", r.videoPlatform], ["Slot (IST)", slot(r)]);
+  else kv.push(["Preferred time", r.preferredTime || "—"]);
+  kv.push(["Page", r.source || "—"], ["Reference", String(r.id).slice(0, 8).toUpperCase()]);
+  $("dBody").innerHTML = `
+    <dl class="kv">${kv.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    ${r.message ? `<div class="kv" style="margin-bottom:6px"><dt>Message</dt></div><div class="msgbox">${esc(r.message)}</div>` : ""}
+    <div class="kv" style="margin-bottom:6px"><dt>Internal notes</dt></div>
+    <textarea id="notes" placeholder="Add a private note (call outcome, meeting link sent, follow-up date…)">${esc(r.notes || "")}</textarea>
+    <div class="row">
+      <button class="btn green" id="saveNotes">Save note</button>
+      <a class="btn ghost" href="https://wa.me/${digits(r.phone)}" target="_blank" rel="noopener" style="text-decoration:none">💬 WhatsApp</a>
+      ${r.email ? `<a class="btn ghost" href="mailto:${esc(r.email)}" style="text-decoration:none">✉️ Email</a>` : ""}
+      <button class="btn danger" id="delOne" style="margin-left:auto">🗑 Delete</button>
+    </div>`;
+  $("saveNotes").onclick = async () => {
+    try { await fs.updateDoc(fs.doc(db, COLLECTION, r.id), { notes: $("notes").value.trim() }); toast("Note saved"); }
+    catch (err) { console.error(err); toast("Couldn't save note"); }
+  };
+  $("delOne").onclick = () => removeRow(r.id);
+}
+$("dClose").onclick = closeDetail;
+$("ov").addEventListener("mousedown", e => { if (e.target === $("ov")) closeDetail(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDetail(); });
+
+/* ---------- Excel export (respects current filters) ---------- */
+$("xlsx").onclick = () => {
+  if (!view.length) return;
+  if (typeof XLSX === "undefined") return toast("Excel library failed to load — check your internet connection.");
+  const head = ["Ref", "Received", "Name", "Phone", "Email", "Service", "Consultation Type", "Video Platform", "Video Date", "Time Slot / Preferred Time", "Status", "Message", "Internal Notes", "Source Page"];
+  const rows = view.map(r => [
+    String(r.id).slice(0, 8).toUpperCase(), fmtDT(when(r)), r.name || "", String(r.phone || ""), r.email || "", r.service || "",
+    (MODE[r.mode] || r.mode || "").replace(/^\S+\s/, ""), r.videoPlatform || "", r.preferredDate ? fmtD(r.preferredDate) : "",
+    r.preferredTime || "", cap(r.status || "new"), r.message || "", r.notes || "", r.source || ""
+  ]);
+  const ws = XLSX.utils.aoa_to_sheet([head, ...rows]);
+  ws["!cols"] = [10, 20, 24, 16, 28, 20, 18, 18, 18, 22, 12, 50, 40, 14].map(w => ({ wch: w }));
+  ws["!freeze"] = { xSplit: 0, ySplit: 1 };
+  ws["!autofilter"] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: rows.length, c: head.length - 1 } }) };
+
+  // summary sheet
+  const tally = fn => { const m = {}; view.forEach(r => { const k = fn(r); m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const sum = [["Suketu Sarthi — Enquiries Summary"], ["Generated", fmtDT(new Date())], ["Total records", view.length], [],
+    ["By status"], ...tally(r => cap(r.status || "new")), [],
+    ["By consultation type"], ...tally(r => (MODE[r.mode] || r.mode || "").replace(/^\S+\s/, "")), [],
+    ["By service"], ...tally(r => r.service || "—")];
+  const ws2 = XLSX.utils.aoa_to_sheet(sum); ws2["!cols"] = [{ wch: 28 }, { wch: 22 }];
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Enquiries");
+  XLSX.utils.book_append_sheet(wb, ws2, "Summary");
+  XLSX.writeFile(wb, `Suketu-Sarthi-Enquiries-${dayKey(new Date())}.xlsx`);
+  toast(`Downloaded ${view.length} record${view.length === 1 ? "" : "s"}`);
+};
+</script>
+</body>
+</html>

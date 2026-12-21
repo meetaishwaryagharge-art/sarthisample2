@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services – Suketu Sarthi Insurance & Investments</title>
+<meta name="description" content="Life insurance, health insurance, mutual funds, retirement planning, vehicle and property insurance. Expert advisory in Thane, Mumbai since 1994.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #2D1F6E;
+    --navy-light: #3D2E8A;
+    --gold: #1BA8A0;
+    --gold-light: #2DCFC7;
+    --gold-pale: #E0F7F6;
+    --white: #ffffff;
+    --off-white: #F8F7FC;
+    --text: #2D1F6E;
+    --text-muted: #7B6EC4;
+    --border: #D8D0F0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: var(--text); line-height: 1.6; }
+
+ /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(45,31,110, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(27,168,160, 0.2);
+    padding: 8px 5%; /* Changed to padding layout */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 75px; /* Replaced fixed height to accommodate logo */
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-icon { width: 42px; height: 42px; background:  #3aaa7a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', serif; font-size: 16px; font-weight: 600; color: var(--navy); }
+  .nav-logo-text { display: flex; flex-direction: column; }
+  .nav-logo-text .brand { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 600; color: var(--white); letter-spacing: 1.5px; line-height: 1.2; }
+  .nav-logo-text .tagline { font-size: 9px; color:  #3aaa7a; letter-spacing: 1px; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 8px; list-style: none; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 4px; transition: all 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color:white; background: rgba(27,168,160,0.1); }
+  .nav-cta { background: #3aaa7a !important; color: var(--navy) !important; font-weight: 600 !important; padding: 9px 20px !important; border-radius: 4px !important; }
+
+  .page-hero { background: var(--navy); padding: 140px 5% 80px; position: relative; overflow: hidden; }
+  .page-hero::before { content: ''; position: absolute; top: 0; right: 0; width: 60%; height: 100%; background: linear-gradient(135deg, transparent, rgba(27,168,160,0.05)); }
+  .page-hero-inner { position: relative; z-index: 2; max-width: 700px; }
+  .page-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color:  #3aaa7a; margin-bottom: 14px; display: block; }
+  .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 56px); font-weight: 700; color: var(--white); line-height: 1.2; margin-bottom: 18px; }
+  .page-hero h1 em { font-style: italic; color: #3aaa7a; }
+  .page-hero p { font-size: 17px; color: rgba(255,255,255,0.6); max-width: 560px; line-height: 1.75; }
+
+  /* SERVICE NAV */
+  .service-nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 5%; position: sticky; top: 70px; z-index: 50; overflow-x: auto; }
+  .service-nav-inner { display: flex; gap: 0; min-width: max-content; }
+  .service-nav a { display: flex; align-items: center; gap: 8px; padding: 16px 18px; font-size: 13px; font-weight: 500; color: var(--text-muted); text-decoration: none; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; }
+  .service-nav a:hover, .service-nav a.active { color: var(--navy); border-bottom-color:  #3aaa7a; }
+
+  /* SERVICE SECTION */
+  .service-section { padding: 80px 5%; }
+  .service-section:nth-child(even) { background: var(--white); }
+
+  .service-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start; }
+  .service-inner.reverse { grid-template-columns: 1.4fr 1fr; }
+  .service-inner.reverse .service-info { order: 2; }
+  .service-inner.reverse .service-details { order: 1; }
+
+  .service-tag { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color:  #3aaa7a; margin-bottom: 12px; display: block; }
+  .service-title { font-family: 'Playfair Display', serif; font-size: clamp(26px, 3vw, 38px); font-weight: 700; color: var(--navy); line-height: 1.25; margin-bottom: 16px; }
+  .service-desc { font-size: 15px; color: #3D2E8A; line-height: 1.8; margin-bottom: 24px; }
+
+  .service-features { list-style: none; margin-bottom: 28px; }
+  .service-features li { font-size: 14px; color: #3D2E8A; padding: 8px 0; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 10px; }
+  .service-features li:last-child { border-bottom: none; }
+  .service-features li::before { content: '✓'; color: #3aaa7a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  .btn-primary { background:  #3aaa7a; color: var(--navy); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; padding: 14px 28px; border-radius: 4px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s; border: 2px solid var(--gold); }
+  .btn-primary:hover { background: #3aaa7a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(27,168,160,0.35); }
+
+  /* Detail cards */
+  .detail-card { background: var(--navy); border-radius: 16px; padding: 36px; color: var(--white); position: relative; overflow: hidden; }
+  .detail-card::before { content: attr(data-icon); font-size: 120px; position: absolute; top: -20px; right: -20px; opacity: 0.06; pointer-events: none; }
+  .detail-card-icon { font-size: 36px; margin-bottom: 16px; display: block; position: relative; z-index: 2; }
+  .detail-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; color:  #3aaa7a; margin-bottom: 12px; position: relative; z-index: 2; }
+  .detail-card p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 20px; position: relative; z-index: 2; }
+  .detail-card .faq-list { list-style: none; position: relative; z-index: 2; }
+  .detail-card .faq-list li { font-size: 13px; color: rgba(255,255,255,0.55); padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .detail-card .faq-list li strong { color: rgba(255,255,255,0.85); display: block; font-size: 12.5px; font-weight: 600; }
+
+  /* IDEAL FOR */
+  .ideal-for { background: var(--gold-pale); border: 1px solid rgba(27,168,160,0.3); border-radius: 12px; padding: 20px 24px; margin-bottom: 28px; }
+  .ideal-for .label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color:  #3aaa7a; margin-bottom: 8px; }
+  .ideal-for p { font-size: 14px; color: var(--navy); line-height: 1.6; }
+
+  /* CTA BAND */
+  .cta-band { background: linear-gradient(135deg, var(--navy), var(--navy-light)); text-align: center; padding: 80px 5%; position: relative; overflow: hidden; }
+  .cta-band::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23c8963e' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; }
+  .cta-band h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px,3.5vw,40px); color: var(--white); margin-bottom: 16px; position: relative; }
+  .cta-band p { color: rgba(255,255,255,0.6); font-size: 16px; margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; position: relative; }
+  .cta-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; position: relative; }
+  .btn-secondary { background: transparent; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; padding: 14px 28px; border-radius: 4px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s; border: 2px solid rgba(255,255,255,0.25); }
+  .btn-secondary:hover { border-color:  #3aaa7a; color: #3aaa7a; }
+
+   /* ===== FOOTER ===== */
+  footer {
+    background: #1A1040;
+    color: rgba(255,255,255,0.6);
+    padding: 60px 5% 30px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px; margin-bottom: 48px;
+  }
+  .footer-brand p {
+    font-size: 13.5px; line-height: 1.75;
+    margin-top: 14px; color: rgba(255,255,255,0.4);
+  }
+  .footer-col h5 {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: #3aaa7a; margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block; font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none; margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: #3aaa7a; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 24px; display: flex;
+    justify-content: space-between; align-items: center;
+    font-size: 12px; color: rgba(255,255,255,0.3);
+    flex-wrap: wrap; gap: 10px;
+  }
+  .social-links { display: flex; gap: 10px; margin-top: 16px; }
+  .social-link {
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px; display: flex;
+    align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); font-size: 13px;
+    font-weight: 700; text-decoration: none; transition: all 0.2s;
+  }
+  .social-link:hover { background: #3aaa7a; color: var(--navy); }
+
+  .whatsapp-float { position: fixed; bottom: 28px; right: 28px; width: 54px; height: 54px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 4px 20px rgba(37,211,102,0.4); z-index: 999; text-decoration: none; transition: all 0.3s; }
+
+  @media (max-width: 900px) {
+    .service-inner, .service-inner.reverse { grid-template-columns: 1fr; }
+    .service-inner.reverse .service-info, .service-inner.reverse .service-details { order: unset; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .service-section { padding: 60px 4%; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+   .logo{
+          height: 50px;
+
+    }
+    /* Mobile hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 68px; left: 0; right: 0;
+    background: rgba(30,18,80, 0.98);
+    backdrop-filter: blur(16px);
+    padding: 20px;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 999;
+    border-bottom: 1px solid rgba(27,168,160,0.2);
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.2s;
+  }
+  .mobile-nav a:hover { background: rgba(27,168,160,0.1); color: var(--gold); }
+  .mobile-nav .mob-cta {
+    background:  #3aaa7a;
+    color: var(--navy) !important;
+    font-weight: 700;
+    text-align: center;
+    border-color: #3aaa7a;
+  }
+  /* ===== FLOATING WHATSAPP BUTTON ===== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366; /* Official WhatsApp green */
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.08) translateY(-2px);
+  background-color: #20ba5a;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+/* Adjust button placement for smaller screens so it doesn't overlap text */
+@media (max-width: 600px) {
+  .whatsapp-float {
+    bottom: 16px;
+    right: 16px;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+}
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<!-- NAV -->
+    <nav>
+      <a href="index.html" class="nav-logo" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+        
+        <!-- Left Column: Logo and Since 1994 (Matched to Footer Sizes) -->
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <img src="logo.jpeg"
+                 alt="Suketu Sarthi Logo"
+                 style="height: 48px; width: auto; display: block;">
+            <!--<div style="font-size: 8px; color:var(--text-muted); letter-spacing: 0.5px; line-height: 1; margin-top: 3px; text-align: center;">
+                Since 1994
+            </div>-->
+        </div>
+
+        <!-- Right Column: Brand Name and New Content Taglines -->
+        <div style="display: flex; flex-direction: column; justify-content: center; width: 200px;">
+            <!-- Line 1: Primary anchor line (scaled slightly for header fit) -->
+            <div style="font-family: 'Cinzel', serif; font-size: 19px; font-weight: 600; color: var(--gold-light); letter-spacing: 1.5px; line-height: 1.1; text-align: center;">
+                SUKETU SARTHI®
+            </div>
+            
+            <!-- Line 2: Flex alignment forces outer edges to align perfectly with Line 1 -->
+            <div style="font-size: 10px; color:var(--text-muted); text-transform: uppercase; line-height: 1.3; margin-top: 2px; font-weight: 900; display: flex; justify-content: center; gap: 4px; letter-spacing: 2px; width: 100%;">
+                <span>Insurance</span>
+                <span style="letter-spacing: 0; margin-right: -1px;">&amp;</span>
+                <span>Investments</span>
+            </div>
+            
+            <!-- Line 3: Perfectly centered in the middle of the established width -->
+            <div style="font-size: 10.5px; color: var(--gold-light); letter-spacing: 0.8px; line-height: 1.3; margin-top: 2px; font-weight: 500; text-align: center;">
+                Guna Arth Bima Nivesh
+            </div>
+        </div>
+
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button type="button" class="nav-cta" data-popup>📅 Free Consultation</button></li>
+      </ul>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">🏠 Home</a>
+  <a href="about.html">ℹ️ About</a>
+  <a href="services.html">🛡️ Services</a>
+  <a href="testimonials.html">⭐ Testimonials</a>
+  <a href="contact.html">✉️ Contact</a>
+  <button type="button" class="mob-cta" data-popup>📋 Book a Free Review</button>
+  <button type="button" class="mob-cta alt" data-popup data-mode="video">🎥 Online Video Consultation</button>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="page-label">Our Services</span>
+    <h1>Every Product, Chosen<br><em>With You in Mind</em></h1>
+    <p>From protecting your family to building lasting wealth — we offer every service you need from a single, trusted advisor you've known for years.</p>
+  </div>
+</div>
+
+<!-- SERVICE NAV -->
+<div class="service-nav">
+  <div class="service-nav-inner">
+    <a href="#life">🛡️ Life Insurance</a>
+    <a href="#health">❤️ Health Insurance</a>
+    <a href="#mutual-funds">📈 Mutual Funds</a>
+    <a href="#retirement">🌅 Retirement</a>
+    <a href="#vehicle">🚗 Vehicle Insurance</a>
+    <a href="#property">🏠 Property Insurance</a>
+  </div>
+</div>
+
+<!-- LIFE INSURANCE -->
+<section class="service-section" id="life">
+  <div class="service-inner">
+    <div class="service-info">
+      <span class="service-tag">Protection Planning</span>
+      <h2 class="service-title">Life Insurance</h2>
+      <p class="service-desc">Your Family's Financial Security Shouldn't Depend on Your Presence. The Right Life Insurance Plan Ensures Your Loved Ones Maintain Their Lifestyle, Clear Debts, and Achieve Their Goals — Even in Your Absence.</p>
+      <div class="ideal-for">
+        <div class="label">Ideal For</div>
+        <p>Young Families, Sole Breadwinners, Homeowners with Loans, Parents Planning for Children's Education, and Business Owners with Partners or Employees.</p>
+      </div>
+      <ul class="service-features">
+        <li>Term Plans for Maximum Pure Protection</li>
+        <li>Endowment & Money-Back Plans for Savings + Cover</li>
+        <li>ULIPs for Market-Linked Insurance + Investment</li>
+        <li>Child Education Plans & Annuity-Based Life Cover</li>
+        <li>Guidance on Right Sum Assured Calculation</li>
+        <li>Claim Support and Nomination Advisory</li>
+      </ul>
+      <button type="button" class="btn-primary" data-popup="Life Insurance">📋 Get Life Insurance Advice</button>
+    </div>
+    <div class="service-details">
+      <div class="detail-card" data-icon="🛡️">
+        <span class="detail-card-icon">🛡️</span>
+        <h3>What Should You Know?</h3>
+        <p>Many People are Under-Insured or in the Wrong Product. Here's What We Address in Every Life Insurance Consultation:</p>
+        <ul class="faq-list">
+          <li><strong>How Much Cover Do I Actually Need?</strong>Typically 15–20× Your Annual Income, Considering Debts and Dependents.</li>
+          <li><strong>Term vs Endowment vs ULIP — Which is Right?</strong>Depends on Your Age, Income, and Goals. We Explain All Options Clearly.</li>
+          <li><strong>What Happens If I Miss a Premium?</strong>Grace Periods, Lapse Rules, and Revival Options Vary — We Guide You.</li>
+          <li><strong>How Do I Make a Claim?</strong>We Assist Your Family Through the Entire Claim Process — Documentation and Follow-Up.</li>
+          <li><strong>Can I Add Riders?</strong>Critical Illness, Accidental Disability, Waiver of Premium — We Advise the Right Add-Ons.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTH INSURANCE -->
+<section class="service-section" id="health">
+  <div class="service-inner reverse">
+    <div class="service-details">
+      <div class="detail-card" data-icon="❤️">
+        <span class="detail-card-icon">❤️‍🩹</span>
+        <h3>What Should You Know?</h3>
+        <p>Medical Costs in India are Rising at 14% Annually. A Good Health Plan is Now Essential, not Optional:</p>
+        <ul class="faq-list">
+          <li><strong>Family Floater vs Individual — Which is Better?</strong>Depends on Your Family's Age, Health History, and Usage Pattern.</li>
+          <li><strong>What's a Waiting Period?</strong>Pre-Existing Conditions Usually Have 2–4 Year Waits — Buy Early For Full Benefit.</li>
+          <li><strong>What's Not Covered?</strong>Cosmetic Surgery, Dental, and Certain Treatments — We Explain Exclusions Clearly.</li>
+          <li><strong>How Does Cashless Hospitalisation Work?</strong>We Help You Choose Plans With Strong Network Hospitals Near Your Home.</li>
+          <li><strong>Do I Need a Top-Up Plan?</strong>Super Top-Ups Offer High Cover At Low Cost — Often The Smartest Add-On.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-info">
+      <span class="service-tag">Medical Coverage</span>
+      <h2 class="service-title">Health Insurance</h2>
+      <p class="service-desc">One Hospitalisation Without Insurance Can Wipe Out Years of Savings. A Well-Structured Health Plan Protects Your Family's Finances While Ensuring Access to Quality Care Without Compromise.</p>
+      <div class="ideal-for">
+        <div class="label">Ideal For</div>
+        <p>Families of All Sizes, Self-Employed Individuals Without Employer Cover, Senior Citizens, People With Pre-Existing Conditions, and Those Seeking Critical Illness Cover.</p>
+      </div>
+      <ul class="service-features">
+        <li>Individual, Family Floater & Senior Citizen Plans</li>
+        <li>Critical Illness & Cancer-Specific Cover</li>
+        <li>Top-Up and Super Top-Up Plans</li>
+        <li>Maternity and Newborn Cover</li>
+        <li>Cashless Hospitalisation Across Major Hospitals</li>
+        <li>Policy Renewal Tracking and Claims Support</li>
+      </ul>
+      <button type="button" class="btn-primary" data-popup="Health Insurance">📋 Find the Right Health Plan</button>
+    </div>
+  </div>
+</section>
+
+<!-- MUTUAL FUNDS -->
+<section class="service-section" id="mutual-funds">
+  <div class="service-inner">
+    <div class="service-info">
+      <span class="service-tag">Wealth Building</span>
+      <h2 class="service-title">Mutual Fund Investments</h2>
+      <p class="service-desc">Building Wealth Isn't About Picking the Hottest Fund — It's About Consistent Investing Aligned With Your Goals. We Design SIP Plans That Grow Your Money Steadily, Tax-Efficiently, and in Line With Your Risk Profile.</p>
+      <div class="ideal-for">
+        <div class="label">Ideal For</div>
+        <p>Salaried Professionals Starting SIPs, HNIs Diversifying Portfolios, Parents Planning For Children's Education, and Anyone Seeking Inflation-Beating Returns Over 5+ Year Horizons.</p>
+      </div>
+      <ul class="service-features">
+        <li>Goal-Based SIP Planning (Education, Home, Retirement)</li>
+        <li>Risk Profiling and Asset Allocation Advisory</li>
+        <li>Equity, Debt, Hybrid & International Fund Selection</li>
+        <li>Tax Planning Via ELSS Funds (Section 80C)</li>
+        <li>Annual Portfolio Review and Rebalancing</li>
+        <li>Lump-Sum Investment Guidance For Windfall Amounts</li>
+      </ul>
+      <button type="button" class="btn-primary" data-popup="Mutual Funds">📊 Start Your SIP Journey</button>
+    </div>
+    <div class="service-details">
+      <div class="detail-card" data-icon="📈">
+        <span class="detail-card-icon">📈</span>
+        <h3>What Should You Know?</h3>
+        <p>Mutual Funds are For Everyone — Not Just The Wealthy Or Financially Savvy. Key Guidance We Provide:</p>
+        <ul class="faq-list">
+          <li><strong>How Much Should I Start With?</strong>SIPs Can Begin At ₹500/Month. We Size Your Investment to Your Income and Goal.</li>
+          <li><strong>Which Funds are Best Right Now?</strong>We Focus On Long-Term Fit Over Short-Term Performance Rankings.</li>
+          <li><strong>What About Market Crashes?</strong>SIP Investors Actually Benefit From Corrections. We Coach You To Stay Disciplined.</li>
+          <li><strong>When Should I Sell?</strong>When Your Goal is Met — not When Markets Fall. We Guide This Decision.</li>
+          <li><strong>Are My Returns Taxable?</strong>LTCG and STCG Rules Apply — we Advise On Tax-Efficient Withdrawal Timing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RETIREMENT -->
+<section class="service-section" id="retirement">
+  <div class="service-inner reverse">
+    <div class="service-details">
+      <div class="detail-card" data-icon="🌅">
+        <span class="detail-card-icon">🌅</span>
+        <h3>What Should You Know?</h3>
+        <p>Most People Underestimate How Much They'll Need. Our Retirement Advisory Addresses These Gaps:</p>
+        <ul class="faq-list">
+          <li><strong>How Big Does My Corpus Need To Be?</strong>Usually 25–30× Your Annual Expenses, Accounting For Inflation Over 25+ Years.</li>
+          <li><strong>What's The Best Vehicle — NPS, PPF, Or MF?</strong>Depends On Your Tax Bracket, Risk Appetite, and Withdrawal Flexibility Needed.</li>
+          <li><strong>When Should I Start?</strong>Yesterday. Every 10-Year Delay Roughly Doubles The Monthly SIP Needed.</li>
+          <li><strong>How Do I Generate Regular Income Post-Retirement?</strong>Systematic Withdrawal Plans, Annuities, and Dividend Options — We Design The Mix.</li>
+          <li><strong>What About Medical Costs in Old Age?</strong>We Integrate Health Cover Planning As Part Of Retirement Financial Planning.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-info">
+      <span class="service-tag">Retirement Planning</span>
+      <h2 class="service-title">Retirement & Pension Planning</h2>
+      <p class="service-desc">A Comfortable Retirement Requires Planning Decades in Advance. We Help You Build a Corpus That Sustains Your Lifestyle Long After Your Income Stops — With The Right Mix of Growth, Safety, and Liquidity.</p>
+      <div class="ideal-for">
+        <div class="label">Ideal For</div>
+        <p>Working Professionals Aged 25–55, Self-Employed Individuals Without PF Cover, Early Retirees Planning FIRE, and Those Reviewing Existing Retirement Portfolios.</p>
+      </div>
+      <ul class="service-features">
+        <li>Retirement Corpus Goal Calculation</li>
+        <li>NPS, PPF, Pension Plan Advisory</li>
+        <li>SIP-Based Long-Term Wealth Building</li>
+        <li>Systematic Withdrawal Plan Structuring</li>
+        <li>Tax-Efficient Retirement Income Design</li>
+        <li>Legacy and Estate Planning Guidance</li>
+      </ul>
+      <button type="button" class="btn-primary" data-popup="Retirement Planning">🌅 Plan Your Retirement</button>
+    </div>
+  </div>
+</section>
+
+<!-- VEHICLE INSURANCE -->
+<section class="service-section" id="vehicle">
+  <div class="service-inner">
+    <div class="service-info">
+      <span class="service-tag">Vehicle Protection</span>
+      <h2 class="service-title">Vehicle Insurance</h2>
+      <p class="service-desc">Vehicle Insurance is Mandatory — But Not All Policies Are Equal. We Help You Choose The Right Comprehensive Plan, Understand What's Covered, and Get Claims Processed Quickly When Needed.</p>
+      <div class="ideal-for">
+        <div class="label">Ideal For</div>
+        <p>Car and Two-Wheeler Owners, Commercial Vehicle Owners, Fleet Operators, and Anyone Looking To Renew Or Upgrade Their Motor Insurance Policy.</p>
+      </div>
+      <ul class="service-features">
+        <li>Comprehensive and Third-Party Only Plans</li>
+        <li>New Car / Bike Insurance</li>
+        <li>Annual Policy Renewal Reminders</li>
+        <li>Zero-Depreciation and Engine Protection Add-Ons</li>
+        <li>Quick Claim Filing Assistance</li>
+        <li>Comparison Across All Major Motor Insurers</li>
+      </ul>
+      <button type="button" class="btn-primary" data-popup="Vehicle Insurance">🚗 Insure Your Vehicle</button>
+    </div>
+    <div class="service-details">
+      <div class="detail-card" data-icon="🚗">
+        <span class="detail-card-icon">🚗</span>
+        <h3>Key Add-Ons We Advise</h3>
+        <p>The Right Add-Ons Can Dramatically Reduce Out-Of-Pocket Costs During a Claim. We Guide You Through The Best Options:</p>
+        <ul class="faq-list">
+          <li><strong>Zero Depreciation Cover</strong>Claim Full Repair Cost Without Depreciation Deduction — Worth Every Rupee For New Vehicles.</li>
+          <li><strong>Engine & Gearbox Protection</strong>Covers Damage From Water Ingression and Mechanical Failure — Essential In Monsoon-Heavy Regions.</li>
+          <li><strong>Roadside Assistance</strong>Emergency Towing, Fuel Delivery, and Key-Lost Support — 24/7 Nationwide.</li>
+          <li><strong>Return to Invoice</strong>In a Total Loss, Get The Original Purchase Price — Not The Market Value — Of Your Vehicle.</li>
+          <li><strong>NCB Protection</strong>Keep Your No Claim Bonus Even After One Claim Per Year.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTY INSURANCE -->
+<section class="service-section" id="property">
+  <div class="service-inner reverse">
+    <div class="service-details">
+      <div class="detail-card" data-icon="🏠">
+        <span class="detail-card-icon">🏠</span>
+        <h3>What Does Property Insurance Cover?</h3>
+        <p>Many People Assume Property Insurance is Only For Commercial Buildings. Here's Why Homeowners Need It Too:</p>
+        <ul class="faq-list">
+          <li><strong>Fire & Related Perils</strong>Fire, Explosion, Lightning, and Implosion — The Primary Covered Risks For Structure and Contents.</li>
+          <li><strong>Natural Calamities</strong>Flood, Cyclone, Earthquake — Essential In Maharashtra's Coastal and Flood-Prone Zones.</li>
+          <li><strong>Burglary & Theft</strong>Contents Cover Protects Electronics, Jewellery, and Valuables Stored At Home.</li>
+          <li><strong>Structural Damage</strong>Protects The Physical Structure Of Your Home From Listed Perils.</li>
+          <li><strong>Business Premises Cover</strong>Stock, Machinery, and Premises For Shops and Small Businesses.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-info">
+      <span class="service-tag">Property Protection</span>
+      <h2 class="service-title">Property Insurance</h2>
+      <p class="service-desc">Your Home is Likely Your Largest Asset. Property Insurance Protects It Against Fire, Natural Disasters, Theft, and Structural Damage — Giving You The Confidence That Rebuilding Won't Bankrupt You.</p>
+      <div class="ideal-for">
+        <div class="label">Ideal For</div>
+        <p>Homeowners, Tenants With Valuable Contents, Landlords, Retail Shop Owners, Small Business Owners, and Anyone In Flood-Prone Or Earthquake-Risk Zones.</p>
+      </div>
+      <ul class="service-features">
+        <li>Home Structure And Contents Cover</li>
+        <li>Fire And Allied Perils Insurance</li>
+        <li>Flood, Cyclone, Earthquake Coverage</li>
+        <li>Burglary And Theft Protection</li>
+        <li>Commercial Property And Shop Cover</li>
+        <li>Sum Insured Adequacy Review And Reinstatement Advisory</li>
+      </ul>
+      <button type="button" class="btn-primary" data-popup="Property Insurance">🏠 Protect Your Property</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <h2>Not Sure Which Service You Need?</h2>
+  <p>Book A Free 30-Minute Consultation. We'll Listen To Your Situation And Recommend Only What Genuinely Benefits You.</p>
+  <div class="cta-actions">
+    <button type="button" class="btn-primary" data-popup="Property Insurance">📋 Book Free Consultation</button>
+    <button type="button" class="btn-secondary" data-popup data-mode="video">🎥 Online Video Consultation</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+<div style="display:flex; align-items:center; gap:20px; margin-bottom:10px;">
+    <!-- Left Column: Logo and Since 1994 -->
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <img src="logo.jpeg"
+             alt="Suketu Sarthi Logo"
+             style="height:60px; width:auto; display:block;">
+        <div style="font-size:9px; color:var(--text-muted); letter-spacing:1px; line-height:1; margin-top:5px; text-align:center;">
+            Since 1994
+        </div>
+    </div>
+
+    <!-- Right Column: Brand Name and New Content Taglines -->
+    <!-- The width is explicitly locked to the natural width of the brand name -->
+    <div style="display:flex; flex-direction:column; justify-content:center; width:225px;">
+        <!-- Line 1: Primary anchor line -->
+        <div style="font-family:'Cinzel',serif; font-size:22px; font-weight:600; color:var(--gold); letter-spacing:2px; line-height:1.1; text-align:center;">
+            SUKETU SARTHI®
+        </div>
+        
+        <!-- Line 2: Flex alignment forces outer edges to align perfectly with Line 1 -->
+        <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; line-height: 1.3; margin-top: 4px; font-weight: 1000; display: flex; justify-content: center; gap: 6px; letter-spacing: 2.8px; width: 100%;">
+    <span>Insurance</span>
+    <span style="letter-spacing: 0; margin-right: -2px;">&amp;</span>
+    <span>Investments</span>
+</div>
+        <!-- Line 3: Perfectly centered in the middle of the established width -->
+        <div style="font-size:12px; color:var(--gold); letter-spacing:1px; line-height:1.3; margin-top:3px; font-weight:500; text-align:center;">
+            Guna Arth Bima Nivesh
+        </div>
+    </div>
+</div>
+
+    <p>
+        Guna Arth Bima Nivesh — Holistic Financial Protection and Wealth Planning
+        for Families and Businesses Across Thane and Mumbai since 1994.
+    </p>
+
+    <!--<div class="social-links">
+        <a href="https://www.linkedin.com/in/dhruva-a-choksi-84ab6752/?isSelfProfile=true" class="social-link">Linkdin</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">yt</a>
+    </div>-->
+
+</div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="services.html#life">Life Insurance</a>
+      <a href="services.html#health">Health Insurance</a>
+      <a href="services.html#mutual-funds">Mutual Funds</a>
+      <a href="services.html#retirement">Retirement Plans</a>
+      <a href="services.html#vehicle">Vehicle Insurance</a>
+      <a href="services.html#property">Property Insurance</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="about.html">About Us</a>
+      <a href="about.html#story">Our Story</a>
+      <a href="index.html#process">Our Process</a>
+      <a href="testimonials.html">Testimonials</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="mailto:dhruva@suketusarthi.com">dhruva@suketusarthi.com</a>
+      <a href="#" data-popup data-mode="video">🎥 Online Video Consultation</a>
+      <a href="assets/login.html">Admin Login</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Suketu Sarthi Insurance & Investments. All rights reserved.</span>
+ 
+  </div>
+</footer>
+
+<a href="https://wa.me/918291155533" class="whatsapp-float" target="_blank">💬</a>
+
+<script src="assets/firebase-config.js"></script>
+<script src="assets/firebase-init.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

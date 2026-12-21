@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Login – Suketu Sarthi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#2D1F6E; --navy-light:#3D2E8A; --teal:#1BA8A0; --green:#3aaa7a; --border:#D8D0F0; --muted:#7B6EC4; --red:#C94A4A; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'DM Sans',sans-serif; color:var(--navy); min-height:100vh;
+    background: radial-gradient(900px 500px at 85% -10%, rgba(27,168,160,.22), transparent 60%),
+                linear-gradient(135deg, #2D1F6E, #1A1040);
+    display:flex; align-items:center; justify-content:center; padding:24px 16px;
+  }
+  .wrap { width:100%; max-width:430px; }
+  .brand { text-align:center; margin-bottom:22px; color:#fff; }
+  .brand img { height:58px; background:#fff; border-radius:10px; padding:4px 8px; margin-bottom:12px; }
+  .brand .name { font-family:'Cinzel',serif; font-size:22px; letter-spacing:2px; color:#2DCFC7; }
+  .brand .sub { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.6); margin-top:4px; }
+  .card { background:#fff; border-radius:18px; padding:34px 32px 28px; box-shadow:0 30px 70px rgba(0,0,0,.35); }
+  .card h1 { font-family:'Playfair Display',serif; font-size:26px; margin-bottom:6px; }
+  .card .lead { font-size:14px; color:#3D2E8A; margin-bottom:22px; line-height:1.55; }
+  .field { margin-bottom:16px; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .input { position:relative; }
+  input { width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:8px; font:inherit; font-size:14.5px; color:#3D2E8A; outline:none; transition:border-color .2s, box-shadow .2s; }
+  input:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(27,168,160,.13); }
+  .input input { padding-right:64px; }
+  .toggle { position:absolute; right:6px; top:50%; transform:translateY(-50%); background:none; border:none; font:inherit; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; padding:8px; border-radius:6px; }
+  .toggle:hover { color:var(--navy); background:#f3f0fb; }
+  .btn { width:100%; padding:14px; border:none; border-radius:8px; background:var(--green); color:#fff; font:inherit; font-size:15px; font-weight:700; cursor:pointer; display:flex; justify-content:center; align-items:center; gap:8px; transition:all .25s; }
+  .btn:hover:not(:disabled) { background:#35a06f; transform:translateY(-2px); box-shadow:0 8px 24px rgba(27,168,160,.4); }
+  .btn:disabled { opacity:.7; cursor:wait; }
+  .spin { width:16px; height:16px; border:2px solid rgba(255,255,255,.5); border-top-color:#fff; border-radius:50%; animation:s .7s linear infinite; }
+  @keyframes s { to { transform:rotate(360deg) } }
+  .msg { display:none; border-radius:8px; padding:11px 14px; font-size:13px; line-height:1.5; margin-bottom:16px; }
+  .msg.show { display:block; }
+  .msg.err { background:#FFF0F0; border:1px solid #f0c0c0; color:#8c2b2b; }
+  .msg.ok  { background:#e6f7ef; border:1px solid #b5e3cc; color:#1f6a4c; }
+  .msg.warn{ background:#FFF8E5; border:1px solid #f1dc9c; color:#7a5a00; }
+  .msg code { background:rgba(0,0,0,.06); padding:1px 5px; border-radius:4px; font-size:12px; }
+  .links { display:flex; justify-content:space-between; margin-top:18px; font-size:13px; }
+  .links a, .links button { color:var(--muted); text-decoration:none; background:none; border:none; font:inherit; font-size:13px; cursor:pointer; }
+  .links a:hover, .links button:hover { color:var(--navy); text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <img src="logo.jpeg" alt="Suketu Sarthi">
+    <div class="name">SUKETU SARTHI®</div>
+    <div class="sub">Admin Portal</div>
+  </div>
+
+  <div class="card">
+    <h1>Welcome back</h1>
+    <p class="lead">Sign in to view consultation requests and video-call bookings.</p>
+
+    <div class="msg warn" id="cfgWarn">Firebase isn't configured yet. Open <code>assets/firebase-config.js</code> and paste your project keys.</div>
+    <div class="msg err" id="err" role="alert"></div>
+    <div class="msg ok" id="ok" role="status"></div>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" placeholder="admin@suketusarthi.com" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input">
+          <input id="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+          <button type="button" class="toggle" id="toggle" aria-label="Show password">Show</button>
+        </div>
+      </div>
+      <button class="btn" id="btn" type="submit"><span id="btnLbl">Sign In</span></button>
+    </form>
+
+    <div class="links">
+      <button type="button" id="forgot">Forgot password?</button>
+      <a href="../index.html">← Back to website</a>
+    </div>
+  </div>
+</div>
+
+<script src="firebase-config.js"></script>
+<script src="firebase-init.js"></script>
+<script>
+const { isConfigured } = window.SS_CONFIG;
+const { getAuthInstance, authModule } = window.SSFirebase;
+
+const $ = id => document.getElementById(id);
+const show = (el, text, html) => { el.classList[text ? "add" : "remove"]("show"); if (text) el[html ? "innerHTML" : "textContent"] = text; };
+const hideAll = () => { show($("err"), ""); show($("ok"), ""); };
+
+$("toggle").onclick = () => {
+  const p = $("password"), isPw = p.type === "password";
+  p.type = isPw ? "text" : "password";
+  $("toggle").textContent = isPw ? "Hide" : "Show";
+  $("toggle").setAttribute("aria-label", isPw ? "Hide password" : "Show password");
+};
+
+const ERR = {
+  "auth/invalid-credential": "Incorrect email or password.",
+  "auth/wrong-password": "Incorrect email or password.",
+  "auth/user-not-found": "Incorrect email or password.",
+  "auth/invalid-email": "Please enter a valid email address.",
+  "auth/user-disabled": "This account has been disabled.",
+  "auth/too-many-requests": "Too many attempts. Please wait a few minutes or reset your password.",
+  "auth/network-request-failed": "Network error. Check your internet connection and try again."
+};
+
+if (!isConfigured()) {
+  show($("cfgWarn"), "Firebase isn't configured yet. Open <code>assets/firebase-config.js</code> and paste your project keys.", true);
+  $("btn").disabled = true;
+} else {
+  $("cfgWarn").remove();
+  (async () => {
+    const auth = await getAuthInstance();
+    const m = await authModule();
+
+    // already signed in → straight to the dashboard
+    m.onAuthStateChanged(auth, u => { if (u) location.replace("dashboard.html"); });
+
+    $("form").addEventListener("submit", async e => {
+      e.preventDefault(); hideAll();
+      const email = $("email").value.trim(), pw = $("password").value;
+      if (!email || !pw) return show($("err"), "Enter your email and password.");
+      $("btn").disabled = true; $("btnLbl").innerHTML = '<span class="spin"></span> Signing in…';
+      try {
+        await m.signInWithEmailAndPassword(auth, email, pw);
+        location.replace("dashboard.html");
+      } catch (err) {
+        show($("err"), ERR[err.code] || "Sign-in failed. Please try again.");
+        $("btn").disabled = false; $("btnLbl").textContent = "Sign In";
+      }
+    });
+
+    $("forgot").onclick = async () => {
+      hideAll();
+      const email = $("email").value.trim();
+      if (!email) return show($("err"), "Type your email above, then click “Forgot password?” again.");
+      try {
+        await m.sendPasswordResetEmail(auth, email);
+        show($("ok"), "If an account exists for that email, a password-reset link is on its way.");
+      } catch (err) {
+        show($("err"), ERR[err.code] || "Couldn't send the reset email. Please try again.");
+      }
+    };
+  })().catch(err => { console.error(err); show($("err"), "Couldn't load Firebase. Check your connection and refresh."); });
+}
+</script>
+</body>
+</html>
